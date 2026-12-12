@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1264c5"><title>دليل إدارات الدقهلية</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f7fd;font-family:Tahoma,Arial,sans-serif;color:#17324f}
+main{max-width:680px;margin:auto;padding:18px 14px 35px}
+header{background:linear-gradient(135deg,#103e70,#2184d7);color:white;border-radius:22px;padding:23px 19px;box-shadow:0 9px 25px #145ca526}
+header h1{font-size:22px;margin:0 0 8px}header p{margin:0;color:#e5f2ff;font-size:14px;line-height:1.7}
+.pill{display:inline-block;margin-top:16px;padding:7px 12px;border-radius:20px;background:#ffffff24;font-size:12px}
+.searchbox{background:white;border-radius:17px;padding:16px;margin:14px 7px;box-shadow:0 5px 20px #193f6610}
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:10px}
+input{width:100%;border:1px solid #d5e3f2;border-radius:12px;padding:15px;font-size:16px;outline:none;font-family:inherit;background:#fbfdff}
+input:focus{border-color:#1264c5;box-shadow:0 0 0 3px #1264c51a}
+.top{display:flex;justify-content:space-between;align-items:center;margin:22px 4px 12px;font-size:15px;font-weight:bold;color:#174777}
+.count{font-size:12px;color:#52718e;background:#e3effb;padding:6px 10px;border-radius:20px}
+#list{display:grid;gap:10px}
+.item{background:white;border:1px solid #e2ebf5;border-radius:15px;padding:13px;display:flex;align-items:center;gap:10px}
+.symbol{width:42px;height:42px;border-radius:13px;background:#eaf3ff;color:#1264c5;display:grid;place-items:center;font-size:21px;flex:none}
+.name{font-weight:bold;font-size:14px;line-height:1.6;flex:1}
+a{background:#1264c5;color:white;text-decoration:none;padding:10px 12px;border-radius:10px;font-size:12px;font-weight:bold;white-space:nowrap}
+.empty{background:white;border:1px dashed #cbdced;border-radius:15px;padding:25px;text-align:center;color:#71839a}
+footer{text-align:center;color:#8a9bad;font-size:11px;margin-top:22px;line-height:1.8}
+@media(max-width:380px){.item{gap:7px;padding:10px}.symbol{width:35px;height:35px}.name{font-size:13px}a{font-size:11px;padding:9px 8px}header h1{font-size:19px}}
+</style></head>
+<body><main>
+<header><h1>دليل الصفحات الرسمية<br>للإدارات التعليمية بالدقهلية</h1><p>ابحثي عن الإدارة التعليمية وافتحي صفحتها الرسمية على فيسبوك بسهولة.</p><span class="pill">دليل يضم 18 إدارة ومديرية</span></header>
+<section class="searchbox"><label for="q">🔎 اكتبي اسم الإدارة التعليمية</label><input id="q" type="search" placeholder="مثال: بلقاس، أجا، شربين..." autocomplete="off"></section>
+<div class="top"><span>الإدارات التعليمية</span><span class="count" id="count">18 نتيجة</span></div>
+<section id="list"></section><footer>دليل الصفحات الرسمية · محافظة الدقهلية</footer>
+</main>
+<script>
+const data=[{"name": "مديرية التربية والتعليم بالدقهلية", "url": "https://www.facebook.com/share/1AFXqG7NaE/"}, {"name": "بلقاس", "url": "https://www.facebook.com/share/1RGMnFNSjN/"}, {"name": "أجا", "url": "https://www.facebook.com/share/1Fgc4MKVjJ/"}, {"name": "شرق المنصورة", "url": "https://www.facebook.com/share/1ADZvTG2tx/"}, {"name": "غرب المنصورة", "url": "https://www.facebook.com/share/g/1FUNFB73v1/"}, {"name": "شربين", "url": "https://www.facebook.com/share/1KayR6k1rv/"}, {"name": "دكرنس", "url": "https://www.facebook.com/share/19dzTwuKTZ/"}, {"name": "السنبلاوين", "url": "https://www.facebook.com/share/1DnsuJVp6j/"}, {"name": "بني عبيد", "url": "https://www.facebook.com/share/19y2SjRF2W/"}, {"name": "طلخا", "url": "https://www.facebook.com/share/g/1DGrpMeKnz/"}, {"name": "المنزلة", "url": "https://www.facebook.com/share/1cmsQiLwHK/"}, {"name": "تمي الامديد", "url": "https://www.facebook.com/share/1DS5HT526P/"}, {"name": "ميت سلسيل", "url": "https://www.facebook.com/share/g/1EuqCbBCLw/"}, {"name": "ميت غمر", "url": "https://www.facebook.com/share/1A2bxUbE9z/"}, {"name": "منية النصر", "url": "https://www.facebook.com/share/1EasLMEEwn/"}, {"name": "الجمالية", "url": "https://www.facebook.com/share/1LAAdwK8az/"}, {"name": "نبروه", "url": "https://www.facebook.com/share/1521s7j44jb/"}, {"name": "المطرية", "url": "https://www.facebook.com/share/g/1CYPFGW9nK/"}];
+const q=document.getElementById('q'),list=document.getElementById('list'),count=document.getElementById('count');
+const normalize=s=>(s||'').toLocaleLowerCase('ar').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim();
+function render(){const term=normalize(q.value),found=data.filter(x=>normalize(x.name).includes(term));count.textContent=found.length+' نتيجة';list.replaceChildren();
+if(!found.length){const e=document.createElement('div');e.className='empty';e.textContent='لا توجد إدارة بهذا الاسم. جرّبي كتابة الاسم بطريقة أخرى.';list.append(e);return}
+found.forEach(x=>{const card=document.createElement('article');card.className='item';const ico=document.createElement('div');ico.className='symbol';ico.textContent='🏫';const name=document.createElement('div');name.className='name';name.textContent=x.name;const link=document.createElement('a');link.href=x.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='فتح الصفحة';card.append(ico,name,link);list.append(card)})}
+q.addEventListener('input',render);render();
+</script></body></html>
